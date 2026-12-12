@@ -7,7 +7,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 
-const ACCOUNTS = ['augustogiavedoni', 'augustogiavedoni-paigo', 'augustogiavedoni-telar'];
+const ACCOUNTS = ['augustogiavedoni', 'augustogiavedoni-paigo'];
 const OUTPUT = new URL('../src/data/contributions.json', import.meta.url);
 
 const QUERY = `
