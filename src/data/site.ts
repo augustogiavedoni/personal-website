@@ -43,16 +43,8 @@ export const work = [
   { company: 'intive', title: 'Flutter Developer', start: 2021, mark: 'IN', current: false },
 ] as const;
 
-export const projects: { name: string; href: Localized; tag: Localized; description: Localized }[] = [
-  {
-    name: 'Telar',
-    href: { en: 'https://telar.pro/en', es: 'https://telar.pro/es' },
-    tag: { en: 'Pre-launch', es: 'Próximamente' },
-    description: {
-      en: 'Training management for fitness coaches: routines, sessions and progress in one workspace. Launching soon.',
-      es: 'Gestión de entrenamientos para profesores de fitness: rutinas, sesiones y progreso en un solo espacio de trabajo.',
-    },
-  },
+// Shut-down projects go last and have no link.
+export const projects: { name: string; href?: Localized; tag: Localized; description: Localized }[] = [
   {
     name: 'gcp-python-api',
     href: {
@@ -75,6 +67,14 @@ export const projects: { name: string; href: Localized; tag: Localized; descript
     description: {
       en: 'A Flutter notes and to-do app built to practise Domain-Driven Design, backed by Firebase.',
       es: 'Una app de notas y tareas en Flutter, hecha para practicar Domain-Driven Design, con Firebase como backend.',
+    },
+  },
+  {
+    name: 'Telar',
+    tag: { en: 'Shut down', es: 'Cerrado' },
+    description: {
+      en: 'Training management for fitness coaches. I built it end to end and shut it down in December 2026 after it failed to find users.',
+      es: 'Gestión de entrenamientos para profesores de fitness. Lo construí de punta a punta y lo cerré en diciembre de 2026 porque no consiguió usuarios.',
     },
   },
 ];

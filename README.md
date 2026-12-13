@@ -48,7 +48,7 @@ Needs Node 20.3 or newer (`.nvmrc` pins 22).
 
 ## Contribution heatmap
 
-`src/data/contributions.json` holds the daily contribution counts of the personal, Paigo and Telar GitHub accounts, summed. The Activity section stays hidden while it's empty.
+`src/data/contributions.json` holds the daily contribution counts of the personal and Paigo GitHub accounts, summed. The Activity section stays hidden while it's empty.
 
 A GitHub Action (`.github/workflows/contributions.yml`) refreshes it every morning and commits the file if it changed, which triggers a normal deploy. Run it by hand from the Actions tab, or locally:
 

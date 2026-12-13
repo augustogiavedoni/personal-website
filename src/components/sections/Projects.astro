@@ -19,13 +19,24 @@ const github = links.find((link) => link.label === 'GitHub');
     {
       projects.map((project) => (
         <li>
-          <a class="card" href={project.href[locale]}>
-            <span class="top">
-              <span class="name">{project.name}</span>
-              <span class="tag mono">{project.tag[locale]}</span>
-            </span>
-            <span class="desc">{project.description[locale]}</span>
-          </a>
+          {/* No href means the project is gone: plain text, nothing to click. */}
+          {project.href ? (
+            <a class="card" href={project.href[locale]}>
+              <span class="top">
+                <span class="name">{project.name}</span>
+                <span class="tag mono">{project.tag[locale]}</span>
+              </span>
+              <span class="desc">{project.description[locale]}</span>
+            </a>
+          ) : (
+            <div class="card">
+              <span class="top">
+                <span class="name">{project.name}</span>
+                <span class="tag mono">{project.tag[locale]}</span>
+              </span>
+              <span class="desc">{project.description[locale]}</span>
+            </div>
+          )}
         </li>
       ))
     }
@@ -56,7 +67,7 @@ const github = links.find((link) => link.label === 'GitHub');
     text-decoration: none;
   }
 
-  .card:hover .name {
+  a.card:hover .name {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
